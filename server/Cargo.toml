@@ -1,0 +1,24 @@
+[package]
+name = "tonic-chat-server"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.49.0", features = ["rt-multi-thread", "macros"] }
+tokio-stream = "0.1.18"
+
+tonic = "0.14.3"
+tonic-prost = "0.14.3"
+prost = "0.14.3"
+clap = { version = "4.5.58", features = ["derive"] }
+
+[lib]
+name = "tonic_chat_server"
+path = "src/lib.rs"
+
+[build-dependencies]
+tonic-prost-build = "0.14.3"
+
+[[bin]]
+name = "server"
+path = "src/main.rs"
